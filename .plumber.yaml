@@ -17,6 +17,9 @@ github:
         - astral-sh/ruff-action
         - astral-sh/setup-uv
         - dawidd6/action-download-artifact
+        # The manylinux builder uses only these two Docker actions, pinned in actions.lock.
+        - docker/build-push-action
+        - docker/setup-buildx-action
         - googleapis/release-please-action
         - PyO3/maturin-action
         - Swatinem/rust-cache

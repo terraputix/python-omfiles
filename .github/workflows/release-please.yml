@@ -60,11 +60,12 @@ jobs:
         with:
           subject-path: "dist/*"
 
-      # Publish to PyPI
+      # Upload needs only the CLI. Verify the Linux x86_64 wheel against its uv.lock hash.
       - name: Publish to PyPI
         if: ${{ steps.release.outputs.release_created }}
-        uses: PyO3/maturin-action@v1
-        with:
-          maturin-version: 1.16.0
-          command: upload
-          args: --non-interactive --skip-existing dist/*
+        run: |
+          python3 -m venv "$RUNNER_TEMP/publish"
+          "$RUNNER_TEMP/publish/bin/python" -m pip install --only-binary=:all: --require-hashes -r /dev/stdin <<'EOF'
+          maturin==1.16.0 --hash=sha256:837db2f4d93d4899c3ac393fb3cc9eebf35b6002336e5d574f4a4fb6c49fe283
+          EOF
+          "$RUNNER_TEMP/publish/bin/maturin" upload --non-interactive --skip-existing dist/*
